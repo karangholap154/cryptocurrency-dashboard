@@ -92,27 +92,27 @@ export const CoinModal = ({ coin, isOpen, onClose, loading }) => {
               <div className="bg-slate-700/30 rounded-xl p-4">
                 <p className="text-slate-400 text-sm mb-1">Current Price</p>
                 <p className="text-2xl font-bold text-white">
-                  {CoinAdapter.formatPrice(coin.current_price)}
+                  {CoinAdapter.formatPrice(coin.market_data?.current_price?.usd || coin.current_price)}
                 </p>
-                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.price_change_percentage_24h)}`}>
-                  {CoinAdapter.formatPercentage(coin.price_change_percentage_24h)} (24h)
+                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.market_data?.price_change_percentage_24h || coin.price_change_percentage_24h)}`}>
+                  {CoinAdapter.formatPercentage(coin.market_data?.price_change_percentage_24h || coin.price_change_percentage_24h)} (24h)
                 </p>
               </div>
 
               <div className="bg-slate-700/30 rounded-xl p-4">
                 <p className="text-slate-400 text-sm mb-1">Market Cap</p>
                 <p className="text-xl font-semibold text-white">
-                  {CoinAdapter.formatMarketCap(coin.market_cap)}
+                  {CoinAdapter.formatMarketCap(coin.market_data?.market_cap?.usd || coin.market_cap)}
                 </p>
-                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.market_cap_change_percentage_24h || 0)}`}>
-                  {CoinAdapter.formatPercentage(coin.market_cap_change_percentage_24h || 0)} (24h)
+                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.market_data?.market_cap_change_percentage_24h || coin.market_cap_change_percentage_24h || 0)}`}>
+                  {CoinAdapter.formatPercentage(coin.market_data?.market_cap_change_percentage_24h || coin.market_cap_change_percentage_24h || 0)} (24h)
                 </p>
               </div>
 
               <div className="bg-slate-700/30 rounded-xl p-4">
                 <p className="text-slate-400 text-sm mb-1">24h Volume</p>
                 <p className="text-xl font-semibold text-white">
-                  {CoinAdapter.formatVolume(coin.total_volume)}
+                  {CoinAdapter.formatVolume(coin.market_data?.total_volume?.usd || coin.total_volume)}
                 </p>
               </div>
 
@@ -121,11 +121,11 @@ export const CoinModal = ({ coin, isOpen, onClose, loading }) => {
                 <div className="space-y-1">
                   <p className="text-white flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-green-400" />
-                    {CoinAdapter.formatPrice(coin.high_24h)}
+                    {CoinAdapter.formatPrice(coin.market_data?.high_24h?.usd || coin.high_24h)}
                   </p>
                   <p className="text-white flex items-center gap-2">
                     <TrendingDown className="w-4 h-4 text-red-400" />
-                    {CoinAdapter.formatPrice(coin.low_24h)}
+                    {CoinAdapter.formatPrice(coin.market_data?.low_24h?.usd || coin.low_24h)}
                   </p>
                 </div>
               </div>
@@ -133,21 +133,21 @@ export const CoinModal = ({ coin, isOpen, onClose, loading }) => {
               <div className="bg-slate-700/30 rounded-xl p-4">
                 <p className="text-slate-400 text-sm mb-1">All Time High</p>
                 <p className="text-white font-semibold">
-                  {CoinAdapter.formatPrice(coin.ath)}
+                  {CoinAdapter.formatPrice(coin.market_data?.ath?.usd || coin.ath)}
                 </p>
-                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.ath_change_percentage)}`}>
-                  {CoinAdapter.formatPercentage(coin.ath_change_percentage)}
+                <p className={`text-sm font-medium ${CoinAdapter.getChangeColorClass(coin.market_data?.ath_change_percentage?.usd || coin.ath_change_percentage)}`}>
+                  {CoinAdapter.formatPercentage(coin.market_data?.ath_change_percentage?.usd || coin.ath_change_percentage)}
                 </p>
               </div>
 
               <div className="bg-slate-700/30 rounded-xl p-4">
                 <p className="text-slate-400 text-sm mb-1">Circulating Supply</p>
                 <p className="text-white font-semibold">
-                  {coin.circulating_supply?.toLocaleString()} {coin.symbol.toUpperCase()}
+                  {(coin.market_data?.circulating_supply || coin.circulating_supply)?.toLocaleString()} {coin.symbol?.toUpperCase()}
                 </p>
-                {coin.max_supply && (
+                {(coin.market_data?.max_supply || coin.max_supply) && (
                   <p className="text-sm text-slate-400">
-                    Max: {coin.max_supply.toLocaleString()}
+                    Max: {(coin.market_data?.max_supply || coin.max_supply).toLocaleString()}
                   </p>
                 )}
               </div>

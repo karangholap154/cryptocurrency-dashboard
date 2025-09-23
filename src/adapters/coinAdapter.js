@@ -34,6 +34,11 @@ export class CoinAdapter {
     if (price == null || price === undefined) {
       return 'N/A';
     }
+    if (typeof price !== 'number') {
+      const numPrice = parseFloat(price);
+      if (isNaN(numPrice)) return 'N/A';
+      price = numPrice;
+    }
     if (price < 0.01) {
       return `$${price.toFixed(8)}`;
     }
@@ -46,6 +51,11 @@ export class CoinAdapter {
   static formatMarketCap(marketCap) {
     if (marketCap == null || marketCap === undefined) {
       return 'N/A';
+    }
+    if (typeof marketCap !== 'number') {
+      const numMarketCap = parseFloat(marketCap);
+      if (isNaN(numMarketCap)) return 'N/A';
+      marketCap = numMarketCap;
     }
     if (marketCap >= 1e12) {
       return `$${(marketCap / 1e12).toFixed(2)}T`;
@@ -66,6 +76,11 @@ export class CoinAdapter {
   static formatPercentage(percentage) {
     if (percentage == null || percentage === undefined) {
       return 'N/A';
+    }
+    if (typeof percentage !== 'number') {
+      const numPercentage = parseFloat(percentage);
+      if (isNaN(numPercentage)) return 'N/A';
+      percentage = numPercentage;
     }
     const sign = percentage >= 0 ? '+' : '';
     return `${sign}${percentage.toFixed(2)}%`;
